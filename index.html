@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gonzalo J. Centeno — CV & Portafolio</title>
+<meta name="description" content="Currículum y portafolio de Gonzalo Javier Centeno Zapata — Ingeniero de Sistemas" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* --- Paleta corporativa: blanco, azul, gris --- */
+  :root{
+    --bg: #f7f9fc;
+    --card: #ffffff;
+    --muted: #556070;
+    --text: #0b2135;
+    --accent: #0b62a8; /* azul corporativo */
+    --accent-dark: #084b80;
+    --border: #e6eef6;
+    --shadow: rgba(11,33,53,0.06);
+  }
+
+  /* Base */
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{color:var(--accent-dark)}
+  .container{max-width:980px;margin:20px auto;padding:20px;display:grid;grid-template-columns:320px 1fr;gap:20px}
+  @media (max-width:900px){ .container{grid-template-columns:1fr;padding:14px} }
+
+  /* SIDEBAR (left) */
+  .sidebar{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;box-shadow:0 8px 20px var(--shadow);position:sticky;top:16px;height:fit-content}
+  .brand{display:flex;align-items:center;gap:14px}
+  .photo{width:84px;height:84px;border-radius:8px;background:linear-gradient(180deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:26px;box-shadow:0 6px 16px rgba(11,33,53,0.12)}
+  .name{font-size:18px;font-weight:700;margin:0}
+  .role{color:var(--muted);font-size:13px;margin-top:4px}
+
+  .contact{margin-top:14px;font-size:14px;color:var(--text);display:flex;flex-direction:column;gap:8px}
+  .contact a{display:inline-flex;gap:8px;align-items:center;color:var(--text)}
+  .contact .muted{color:var(--muted);font-size:13px}
+
+  .section-title{margin-top:18px;font-weight:600;font-size:13px;color:var(--accent)}
+  .chips{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#f1f6fb;border:1px solid var(--border);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+
+  .sidebar-footer{margin-top:18px;font-size:13px;color:var(--muted)}
+
+  /* MAIN (right) */
+  .main{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;box-shadow:0 8px 20px var(--shadow)}
+  .top-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .controls{display:flex;gap:8px;align-items:center}
+  .btn{background:var(--accent);color:white;padding:9px 12px;border-radius:8px;border:none;font-weight:600;cursor:pointer}
+  .btn.secondary{background:transparent;color:var(--accent);border:1px solid var(--border)}
+  .select{padding:8px;border-radius:8px;border:1px solid var(--border);background:white;font-size:14px}
+
+  h2{font-size:16px;margin:6px 0 12px}
+  p.lead{margin:0;color:var(--muted);line-height:1.5}
+
+  /* Experience / jobs */
+  .job{padding:12px;border-radius:8px;border:1px solid var(--border);margin-bottom:12px;background:#fbfdff}
+  .job h3{margin:0;font-size:15px}
+  .job .meta{font-size:13px;color:var(--muted);margin-top:6px}
+  .job p{margin:10px 0 0;color:var(--muted);font-size:14px}
+
+  /* collapsible details style (accessible) */
+  details{border-radius:8px}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px}
+  summary::-webkit-details-marker{display:none}
+  .details-content{padding:10px 12px;border-top:1px solid var(--border);background:transparent;color:var(--muted)}
+
+  /* projects grid */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+  @media (max-width:700px){ .projects{grid-template-columns:1fr} }
+  .project{border:1px solid var(--border);background:#fbfdff;padding:12px;border-radius:8px}
+  .project .title{font-weight:700;color:var(--text)}
+  .project .desc{color:var(--muted);margin-top:8px;font-size:14px}
+  .project a.link{display:inline-block;margin-top:10px;font-size:13px;color:var(--accent)}
+
+  /* footer row inside main */
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* print-friendly */
+  @media print{
+    body{background:white;color:black}
+    .container{max-width:100%;box-shadow:none}
+    .sidebar,.main{border:none;box-shadow:none;border-radius:0}
+    .no-print{display:none}
+  }
+
+  /* small spacing / accessibility */
+  .muted{color:var(--muted)}
+  .mb-6{margin-bottom:6px}
+  .mt-8{margin-top:8px}
+</style>
+<style>
+/* Corrección responsive: evitar que el sidebar se superponga en móviles */
+@media (max-width:900px){
+  .container {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .sidebar {
+    position: static !important; /* se quita el sticky */
+    top: auto;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .main {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="cv-title">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Información personal">
+      <div class="brand">
+        <div class="photo" aria-hidden="true">GJ</div>
+        <div>
+          <div class="name">Gonzalo Javier Centeno Zapata</div>
+          <div class="role">Ingeniero de Sistemas — Especialista en datos y nube</div>
+        </div>
+      </div>
+
+      <div class="contact" aria-label="Contacto">
+        <a href="mailto:gzlcentenoz@gmail.com">✉ gzlcentenoz@gmail.com</a>
+        <a href="tel:+51937580007">☎ +51 937 580 007</a>
+        <a href="https://www.linkedin.com/in/gonzaloj-centeno-zapata/" target="_blank" rel="noopener">🔗 linkedin.com/in/gonzaloj-centeno-zapata</a>
+      </div>
+
+      <div class="section-title">Habilidades técnicas</div>
+      <div class="chips" aria-label="Habilidades">
+        <span class="chip">PHP</span><span class="chip">C#</span><span class="chip">JavaScript</span><span class="chip">SQL Server</span>
+        <span class="chip">PostgreSQL / PostGIS</span><span class="chip">Azure</span><span class="chip">Databricks</span><span class="chip">ETL/ELT</span>
+        <span class="chip">JMeter</span><span class="chip">APIs REST</span>
+      </div>
+
+      <div class="section-title">Habilidades blandas</div>
+      <div class="mt-8 muted">Pensamiento lógico • Resolución de problemas • Trabajo en equipo • Comunicación efectiva • Organización</div>
+
+      <div class="sidebar-footer">
+        <div class="mt-8 muted">Arequipa, Perú</div>
+        <div class="muted">CIP N° 316192</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main" id="cv-title" aria-label="Currículum y portafolio">
+      <div class="top-actions no-print" aria-hidden="false">
+        <div>
+          <select id="lang" class="select" aria-label="Seleccionar idioma">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <div class="controls">
+          <button id="downloadPdf" class="btn" title="Guardar o descargar PDF">Descargar PDF</button>
+          <button id="downloadHtml" class="btn secondary" title="Descargar archivo HTML">Descargar HTML</button>
+        </div>
+      </div>
+
+      <!-- RESUMEN -->
+      <section aria-labelledby="resumen">
+        <h2 id="resumen">Resumen profesional</h2>
+        <p class="lead" id="summary">
+          Ingeniero de Sistemas con 7 años de experiencia en entornos de desarrollo de software, especializado en gestión de proyectos y metodologías ágiles. Actualmente enfocado en consolidar mi carrera en entornos de la nube enfocada en datos, aplicando buenas prácticas en equipos ágiles. Me apasiona la investigación de nuevas tecnologías, la optimización de procesos y el trabajo colaborativo.
+        </p>
+      </section>
+
+      <!-- EXPERIENCIA -->
+      <section class="mt-8" aria-labelledby="experiencia">
+        <h2 id="experiencia">Experiencia</h2>
+
+        <div class="job" aria-labelledby="job1">
+          <h3 id="job1">Consejeros y Corredores de Seguros — Analista de Desarrollo</h3>
+          <div class="meta">octubre 2021 — Actualidad • BackEnd: ASP .NET • FrontEnd: Angular 8 • MS SQL</div>
+          <p>Encargado del análisis y desarrollo de nuevos módulos del sistema core de seguros. Realicé pruebas de rendimiento, carga y estrés sobre aplicaciones web y APIs con Apache JMeter. Participé en la capacitación de nuevos miembros y en soporte a través de Helpdesk.</p>
+          <details class="mt-8" >
+            <summary>Responsabilidades y logros</summary>
+            <div class="details-content">
+              <ul>
+                <li>Desarrollo y mantenimiento de servicios Backend (ASP .NET) y módulos Frontend (Angular 8).</li>
+                <li>Planificación y ejecución de pruebas de rendimiento con JMeter para APIs REST.</li>
+                <li>Automatización de lectura y carga de PDFs para extracción de datos de pólizas (logro: reducción del tiempo de procesamiento).</li>
+                <li>Soporte por Helpdesk y capacitación de nuevos integrantes.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="job" aria-labelledby="job2">
+          <h3 id="job2">Cooperativa Fondesurco — Analista de Desarrollo</h3>
+          <div class="meta">marzo 2021 — octubre 2021 • Laravel 5 • Informix</div>
+          <p>Planifiqué la migración y desarrollé el nuevo sistema administrativo-financiero. Realicé soporte a usuarios y análisis de requerimientos.</p>
+          <details class="mt-8">
+            <summary>Responsabilidades y logros</summary>
+            <div class="details-content">
+              <ul>
+                <li>Diseño de arquitectura para integración del ERP central con Laravel e Informix.</li>
+                <li>Soporte, análisis y desarrollo de requerimientos funcionales.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="job" aria-labelledby="job3">
+          <h3 id="job3">Analytic — Programador Web</h3>
+          <div class="meta">octubre 2020 — febrero 2021 • WordPress (Divi) • Laravel 7 • MySQL</div>
+          <p>Desarrollo de páginas web con WordPress/Divi y plataformas en Laravel, optimizando para dispositivos móviles y distintos navegadores.</p>
+        </div>
+
+        <div class="job" aria-labelledby="job4">
+          <h3 id="job4">Transportes Cromotex — Analista Programador</h3>
+          <div class="meta">noviembre 2018 — abril 2020</div>
+          <p>Participé en análisis y despliegue de aplicaciones web internas, soporte al aplicativo de ventas, documentación y restauraciones periódicas de backups. Logro: autenticación vía LDAP e implementación de aplicaciones internas (Intranet, Cromotaller, CromoaAsistencia, CromoAyuda).</p>
+        </div>
+
+        <div class="job" aria-labelledby="job5">
+          <h3 id="job5">Municipalidad de Cerro Colorado — Programador Web</h3>
+          <div class="meta">2018 • Laravel 5 • PostgreSQL • PostGIS • OpenLayers</div>
+          <p>Desarrollo de módulos GIS para control urbano y administración tributaria utilizando PostGIS y OpenLayers.</p>
+        </div>
+      </section>
+
+      <!-- EDUCACIÓN -->
+      <section class="mt-8" aria-labelledby="educacion">
+        <h2 id="educacion">Formación académica</h2>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div>
+            <strong>Maestría en Inteligencia de Negocios</strong>
+            <div class="muted">Universidad Internacional de La Rioja — mayo 2023 – octubre 2024 (En trámite)</div>
+          </div>
+          <div>
+            <strong>Ingeniero de Sistemas</strong>
+            <div class="muted">Universidad Católica de Santa María — Título profesional: diciembre 2022</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICACIONES -->
+      <section class="mt-8" aria-labelledby="certificaciones">
+        <h2 id="certificaciones">Certificaciones & formación complementaria</h2>
+        <ul style="margin:0 0 0 18px;color:var(--muted)">
+          <li>ETL con Azure Data Factory — ADDC (septiembre 2025)</li>
+          <li>Gestión de Proyectos — ZEGEL (febrero 2025)</li>
+          <li>Continuing Education Certificate in Data & Business Analytics — MIU City University (enero 2025)</li>
+          <li>SCRUM Developer Certified — SCRUMStudy (sep 2024)</li>
+          <li>SCRUM Master Certified — SCRUMStudy (ago 2024)</li>
+          <li>Transact-SQL Advanced SQL Server 2022 — CIBERTEC (feb 2024)</li>
+        </ul>
+      </section>
+
+      <!-- PROYECTOS -->
+      <section class="mt-8" aria-labelledby="proyectos">
+        <h2 id="proyectos">Proyectos destacados</h2>
+        <div class="projects" role="list">
+          <div class="project">
+            <div class="title">Pipeline ELT de Compras (Databricks) — 2025</div>
+            <div class="desc">Pipeline ELT con Databricks y Delta Lake para cargas incrementales y modelado de datos.</div>
+            <a class="link" href="https://www.linkedin.com/in/gonzaloj-centeno-zapata/" target="_blank" rel="noopener">Ver en LinkedIn</a>
+          </div>
+
+          <div class="project">
+            <div class="title">Carga incremental en Azure Data Factory — 2025</div>
+            <div class="desc">Diseño y orquestación de pipelines para cargas incrementales en ADF.</div>
+            <a class="link" href="https://www.linkedin.com/in/gonzaloj-centeno-zapata/" target="_blank" rel="noopener">Ver en LinkedIn</a>
+          </div>
+
+          <div class="project">
+            <div class="title">Automatización inteligente (correo → DB) — 2025</div>
+            <div class="desc">Automatización con Azure Logic Apps/Functions para ingreso de datos desde correos sin intervención humana.</div>
+            <a class="link" href="https://www.linkedin.com/in/gonzaloj-centeno-zapata/" target="_blank" rel="noopener">Ver en LinkedIn</a>
+          </div>
+
+          <div class="project">
+            <div class="title">ContactoCajacusco (sitio) — 2024</div>
+            <div class="desc">Sitio desarrollado y publicado.</div>
+            <a class="link" href="https://contactocajacusco.com.pe/" target="_blank" rel="noopener">https://contactocajacusco.com.pe/</a>
+          </div>
+
+          <div class="project">
+            <div class="title">MDCC (sitio) — 2023</div>
+            <div class="desc">Desarrollo web — Orden de servicio 00530.</div>
+            <a class="link" href="https://mdcc.gob.pe/" target="_blank" rel="noopener">https://mdcc.gob.pe/</a>
+          </div>
+
+          <div class="project">
+            <div class="title">Intranet MGC — 2021</div>
+            <div class="desc">Intranet corporativa y aplicaciones internas.</div>
+            <a class="link" href="https://intranet.mgc.com.pe/" target="_blank" rel="noopener">https://intranet.mgc.com.pe/</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="row">
+        <div class="small">Actualizado: <strong id="updated">—</strong></div>
+        <div class="no-print">
+          <span class="small muted">Diseñado para reclutadores • Versión web imprimible</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  // Fill updated date
+  document.getElementById('updated').textContent = new Date().toLocaleDateString('es-PE', {year:'numeric',month:'short',day:'numeric'});
+
+  // Language (ES / EN) translations for key strings
+  const translations = {
+    es: {
+      downloadPdf: 'Descargar PDF',
+      downloadHtml: 'Descargar HTML',
+      resumen: 'Resumen profesional',
+      experiencia: 'Experiencia',
+      educacion: 'Formación académica',
+      certificaciones: 'Certificaciones & formación complementaria',
+      proyectos: 'Proyectos destacados',
+      summaryText: 'Ingeniero de Sistemas con 7 años de experiencia en entornos de desarrollo de software, especializado en gestión de proyectos y metodologías ágiles. Actualmente enfocado en consolidar mi carrera en entornos de la nube enfocada en datos, aplicando buenas prácticas en equipos ágiles. Me apasiona la investigación de nuevas tecnologías, la optimización de procesos y el trabajo colaborativo.'
+    },
+    en: {
+      downloadPdf: 'Download PDF',
+      downloadHtml: 'Download HTML',
+      resumen: 'Professional summary',
+      experiencia: 'Experience',
+      educacion: 'Education',
+      certificaciones: 'Certifications & continued education',
+      proyectos: 'Featured projects',
+      summaryText: 'Systems Engineer with 7 years of experience in software development environments, specialized in project management and agile methodologies. Currently focused on consolidating my career in cloud and data environments, applying best practices in agile teams. Passionate about researching new technologies, optimizing processes and collaborative work.'
+    }
+  };
+
+  const langSelect = document.getElementById('lang');
+  const saved = localStorage.getItem('cv-lang') || 'es';
+  langSelect.value = saved;
+  applyLang(saved);
+
+  langSelect.addEventListener('change', (e) => {
+    const v = e.target.value;
+    localStorage.setItem('cv-lang', v);
+    applyLang(v);
+  });
+
+  function applyLang(code){
+    const t = translations[code] || translations.es;
+    document.getElementById('downloadPdf').textContent = t.downloadPdf;
+    document.getElementById('downloadHtml').textContent = t.downloadHtml;
+    // Section headings
+    document.getElementById('resumen').textContent = t.resumen;
+    document.getElementById('experiencia').textContent = t.experiencia;
+    document.getElementById('educacion').textContent = t.educacion;
+    document.getElementById('certificaciones').textContent = t.certificaciones;
+    document.getElementById('proyectos').textContent = t.proyectos;
+    // summary paragraph
+    document.getElementById('summary').textContent = t.summaryText;
+  }
+
+  // Print as PDF (browser print) with small delay for stable layout
+  document.getElementById('downloadPdf').addEventListener('click', () => {
+    // Optional: apply a print-friendly class or adjustments before printing
+    setTimeout(() => window.print(), 120);
+  });
+
+  // Download HTML file
+  document.getElementById('downloadHtml').addEventListener('click', () => {
+    const doc = '<!doctype html>\\n' + document.documentElement.outerHTML;
+    const blob = new Blob([doc], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Gonzalo_Centeno_CV.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // Accessibility: enable Enter/Space to toggle details (for keyboard users)
+  document.querySelectorAll('summary').forEach(s => {
+    s.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const d = s.parentElement;
+        d.open = !d.open;
+      }
+    });
+  });
+
+  // Improve mobile spacing: ensure single column layout looks like a printed CV
+  // (handled by CSS grid + media queries)
+</script>
+</body>
+</html>
